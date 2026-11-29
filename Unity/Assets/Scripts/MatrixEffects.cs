@@ -1,0 +1,9 @@
+using UnityEngine;
+using System.Collections.Generic;
+public class MatrixEffects:MonoBehaviour{
+ RealityWorld world;readonly List<GameObject> anomalies=new List<GameObject>();bool frozen;float previousSpeed=1;string command="";
+ void Start(){world=GetComponent<RealityWorld>();}
+ void OnGUI(){GUILayout.BeginArea(new Rect(15,205,Mathf.Min(Screen.width-30,480),160),GUI.skin.box);GUILayout.Label("World effects");command=GUILayout.TextField(command);if(GUILayout.Button("Apply effect"))Apply(command);GUILayout.BeginHorizontal();if(GUILayout.Button("Black hole"))Apply("black hole");if(GUILayout.Button("Freeze time"))Apply("freeze");if(GUILayout.Button("Resume"))Apply("resume");if(GUILayout.Button("Clear"))Apply("clear");GUILayout.EndHorizontal();GUILayout.EndArea();}
+ void Apply(string s){s=s.ToLowerInvariant().Trim();if(s=="freeze"){if(!frozen)previousSpeed=Time.timeScale;frozen=true;Time.timeScale=0;return;}if(s=="resume"){frozen=false;Time.timeScale=previousSpeed;return;}if(s=="clear"){foreach(var o in anomalies)if(o)Destroy(o);anomalies.Clear();return;}if(s.Contains("black hole")){var o=GameObject.CreatePrimitive(PrimitiveType.Sphere);o.name="Fictional black hole";o.transform.position=world.spawnPoint.position+world.spawnPoint.forward*10;o.transform.localScale=Vector3.one*3;o.GetComponent<Renderer>().material.color=Color.black;Destroy(o.GetComponent<Collider>());for(int i=0;i<48;i++){var p=GameObject.CreatePrimitive(PrimitiveType.Sphere);p.transform.SetParent(o.transform,false);float a=i*Mathf.PI*2/48;p.transform.localPosition=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));p.transform.localScale=Vector3.one*.08f;p.GetComponent<Renderer>().material.color=new Color(1,.5f,.1f);Destroy(p.GetComponent<Collider>());}anomalies.Add(o);return;}world.Execute(s);}
+ void Update(){foreach(var o in anomalies)if(o)o.transform.Rotate(0,40*Time.deltaTime,0);}
+}
