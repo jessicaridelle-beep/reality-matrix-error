@@ -1,0 +1,76 @@
+:root {
+  color-scheme: dark;
+  --panel: #111527ec;
+  --line: #405079;
+  --subtle: #b7c5e1;
+  --ink: #edf3ff;
+  --accent: #bdadff;
+  font: 14px/1.45 system-ui, sans-serif;
+  color: var(--ink);
+  background: #101427;
+}
+* { box-sizing: border-box }
+body { margin: 0; width: 100%; height: 100dvh; overflow: hidden }
+[hidden] { display: none !important }
+#city, #rain, #labels { position: fixed; inset: 0; width: 100%; height: 100% }
+#city { touch-action: none; cursor: grab }
+body.placing #city { cursor: crosshair }
+#rain, #labels { pointer-events: none }
+#rain { opacity: .43; mix-blend-mode: screen }
+#hud, .top-actions, #movement, #controls, #physics, #message, #boot { position: fixed }
+#hud { left: max(16px, env(safe-area-inset-left)); top: max(13px, env(safe-area-inset-top)); pointer-events: none; text-shadow: 0 2px 6px #000 }
+h1 { margin: 0; font-size: clamp(18px, 2.8vw, 29px); text-transform: uppercase; letter-spacing: .12em; line-height: 1.03 }
+#hud p { margin: 2px 0 7px; color: #b9d1ff; letter-spacing: .19em; text-transform: uppercase; font-weight: 700; font-size: 11px }
+.status-pills, .top-actions, .row, .move-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.status-pills span, #physics { background: #101527df; border: 1px solid #5c70a5; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-variant-numeric: tabular-nums }
+.top-actions { right: max(14px, env(safe-area-inset-right)); top: max(13px, env(safe-area-inset-top)); justify-content: flex-end; max-width: 62vw }
+#controls { right: max(14px, env(safe-area-inset-right)); top: max(64px, env(safe-area-inset-top)); width: min(390px, 43vw); max-height: min(78dvh, calc(100dvh - 80px)); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 40px #090b18a8 }
+details + details { border-top: 1px solid #344263 }
+summary { cursor: pointer; color: #d7ddff; padding: 10px 12px; font-weight: 650 }
+details[open] > summary { color: #f2eaff; background: #282443 }
+.panel-body { display: grid; gap: 8px; padding: 10px 12px 12px }
+p { margin: 0 }
+.panel-body p, .panel-body label, #npc-info, output { color: var(--subtle); font-size: 12px }
+a { color: #becdff }
+button, select, input, textarea { font: inherit; color: var(--ink); background: #1b2540; border: 1px solid #52638d; border-radius: 7px; min-height: 35px; padding: 6px 9px; max-width: 100% }
+button { cursor: pointer; touch-action: manipulation }
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #c7b5ff; outline-offset: -2px }
+button:hover, button[aria-pressed=true] { border-color: #b69cff; background: #302853 }
+button:disabled { opacity: .43; cursor: default }
+button.primary { background: #6752af; border-color: #b4a1f2; font-weight: 700 }
+.top-actions button, .move-actions button { background: #131a31eb }
+.top-actions button[aria-pressed=true] { background: #165040; border-color: #7df2b5 }
+#command-form { display: flex; gap: 6px }
+textarea { min-width: 0; width: 100%; resize: vertical }
+.fields { display: grid; gap: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end }
+.fields label { display: grid; gap: 3px }
+#population { width: 5em }
+#terminal { margin: 0; min-height: 65px; max-height: 210px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #bbdef9; background: #0c1020; padding: 9px; border-radius: 8px; font-size: 11px }
+#metrics { white-space: pre-wrap }
+#reticle { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; text-shadow: 0 1px 5px #000; color: #e9eaff; font-size: 20px; opacity: .65 }
+#message, #boot { bottom: 18px; left: 50%; transform: translateX(-50%); padding: 8px 13px; border: 1px solid #7d72aa; border-radius: 9px; background: #15182cef; box-shadow: 0 6px 30px #0007; text-align: center; z-index: 4; width: max-content; max-width: 52vw; pointer-events: none }
+#boot { bottom: 50%; max-width: 64vw }
+#physics { left: max(16px, env(safe-area-inset-left)); top: 96px; color: #95ffc8; pointer-events: none; white-space: pre-line }
+#movement { left: max(14px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); display: grid; gap: 6px; justify-items: start; color: #deebff }
+#movement small { background: #101527d9; padding: 3px 6px; border-radius: 5px }
+#joystick { width: 96px; height: 96px; position: relative; border: 1px solid #8e9dc0; background: #18254873; border-radius: 50%; touch-action: none; display: grid; place-items: center }
+#joystick span { width: 41px; height: 41px; border-radius: 50%; border: 1px solid #c4c6ff; background: #6156a4c7; pointer-events: none }
+.citizen-tag { position: fixed; top: 0; left: 0; max-width: 168px; background: #132339eb; border: 1px solid #75a7d2; border-radius: 7px; color: #e8f5ff; padding: 4px 7px; font-size: 11px; text-align: center }
+body.matrix .citizen-tag { border-color: #6ae5a4; color: #8dffc7; background: #091c17ec }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (max-width: 690px) {
+  #controls { top: 101px; width: min(365px, 65vw); max-height: calc(100dvh - 115px) }
+  .top-actions { max-width: 55vw; gap: 4px }
+  .top-actions button { font-size: 12px }
+  #movement small { display: none }
+  #message { bottom: 9px }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  #controls { top: 51px; max-height: calc(100dvh - 61px); width: min(365px, 43vw) }
+  #hud { top: 8px }
+  #joystick { width: 75px; height: 75px }
+  #physics { top: 76px }
+}
+@media (pointer: coarse) {
+  button, select, input { min-height: 42px }
+}
